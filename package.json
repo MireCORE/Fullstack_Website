@@ -15,6 +15,7 @@
     "dev:web": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",
     "start": "node backend/server.js",
+    "render:build": "npm ci --include=dev && npm ci --prefix frontend --include=dev && npm run build",
     "set-admin": "node backend/scripts/set-admin.js",
     "lint": "npm --prefix frontend run lint",
     "test": "node --test"
