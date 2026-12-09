@@ -13,7 +13,7 @@ A responsive MERN personal-finance application for recording income and expenses
 - **Profile images:** Cloudinary (optional)
 - **Charts:** Lightweight responsive SVG charts (no additional chart runtime)
 
-The repository is a monorepo. `frontend/` and `backend/` are separate applications in one Git repository. During development, the root `npm run dev` command uses Concurrently to start the API and Vite together; Vite proxies API requests to Express. In production, Express serves the compiled React app and API from the same Node.js web service and origin. Tailwind CSS v4 is connected through its first-party Vite plugin and the interface is built from shadcn/ui components whose colours come from theme tokens (light and dark mode). TanStack Query manages remote server state, including cache keys scoped by the signed-in user and automatic invalidation after successful mutations.
+The repository is a monorepo. `frontend/` and `backend/` are separate applications in one Git repository. During development, the root `npm run dev` command uses Concurrently to start the API and Vite together; Vite proxies API requests to Express. For local Node hosting, Express serves the Vite build and API from the same origin. On Vercel, the Express Function handles API and React Router fallback requests, while root `public/` assets are served by Vercel's CDN. Tailwind CSS v4 is connected through its first-party Vite plugin and the interface is built from shadcn/ui components whose colours come from theme tokens (light and dark mode). TanStack Query manages remote server state, including cache keys scoped by the signed-in user and automatic invalidation after successful mutations.
 
 ## Features
 
@@ -167,13 +167,17 @@ $env:NODE_ENV="production"
 npm start
 ```
 
-Express serves the files in `frontend/dist` and the `/api` endpoints from the same origin. Frontend pages use React Router browser URLs (for example, `/dashboard` and `/reports`). Express includes an SPA fallback that returns `frontend/dist/index.html` for frontend routes, so direct URL refresh works when the built frontend is served by this backend.
+Express serves the files in root `public/` and the `/api` endpoints from the same origin. Frontend pages use React Router browser URLs (for example, `/dashboard` and `/reports`). Express includes an SPA fallback that returns `public/index.html` for frontend routes, so direct URL refresh works when the built frontend is served by this backend.
 
 ## Exercise scope and known limitations
 
 This repository is a learning exercise, not a production financial service. Transaction amounts remain JavaScript/MongoDB Number values; the app enforces two decimal places and rounds summaries for display, but it does not claim banking-grade decimal accounting. The currency preference changes formatting only and does not convert stored values. The Admin overview intentionally aggregates sample platform-wide exercise data. Do not enter real financial or highly sensitive personal information.
 
 Email verification, password reset, production backups/restore drills, centralized multi-instance rate limiting, and full automated end-to-end browser tests are outside the current exercise scope and remain future learning tasks. The included `npm test` suite covers focused backend utility/security checks only.
+
+## Vercel full-stack deployment
+
+The Somali deployment guide is in `docs/VERCEL-DEPLOYMENT-SO.md`. It covers the Express entry point, Vite build output, Vercel settings, environment variables, MongoDB Atlas network access and post-deploy checks. Use the repository root as the Vercel Root Directory and `main` as the Production Branch.
 
 ## Single-service deployment (for example, Render)
 
