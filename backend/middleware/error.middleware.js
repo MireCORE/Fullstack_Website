@@ -29,7 +29,7 @@ const errorHandler = (err, _req, res, next) => {
   } else if (err.name === 'MulterError') {
     statusCode = err.code === 'LIMIT_FILE_SIZE' ? 413 : 400;
     message = err.code === 'LIMIT_FILE_SIZE'
-      ? 'Profile image is too large. Maximum size is 4 MB.'
+      ? 'Profile image is too large. Maximum size is 5 MB.'
       : 'The uploaded file could not be processed.';
     details = null;
   }
