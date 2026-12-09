@@ -6,8 +6,6 @@ node_modules/
 frontend/dist/
 /public/
 
-/public/
-
 backend/coverage/
 coverage/
 
