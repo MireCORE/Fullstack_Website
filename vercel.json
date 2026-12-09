@@ -1,8 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
   "functions": {
     "app.js": {
-      "includeFiles": "frontend/dist/**",
+      "includeFiles": "public/**",
       "maxDuration": 30
     }
   }
