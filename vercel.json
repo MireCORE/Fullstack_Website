@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "public",
   "functions": {
     "src/index.js": {
-      "includeFiles": "public/index.html"
+      "includeFiles": "public/index.html",
+      "maxDuration": 30
     }
   }
 }
