@@ -350,7 +350,7 @@ const swaggerSpec = {
         responses: {
           200: { description: "Profile picture uploaded." },
           400: { description: "Missing file or unsupported file type." },
-          413: { description: "File exceeds 4 MB." },
+          413: { description: "File exceeds 5 MB." },
           503: { description: "Cloudinary is not configured." },
         },
       },
