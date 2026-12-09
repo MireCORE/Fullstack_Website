@@ -25,7 +25,7 @@ import { formatDate } from "@/lib/format";
 import { usePreferences } from "@/providers/usePreferences";
 import { useTheme } from "@/providers/useTheme";
 
-const MAX_PHOTO_SIZE = 4 * 1024 * 1024;
+const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 
 function PhotoCard({ user }) {
@@ -47,7 +47,7 @@ function PhotoCard({ user }) {
     if (!chosen) return;
     setError("");
     if (!PHOTO_TYPES.includes(chosen.type)) { reset(); setError("Choose a JPG, PNG, WEBP or GIF image."); return; }
-    if (chosen.size > MAX_PHOTO_SIZE) { reset(); setError("Your image must be 4 MB or smaller."); return; }
+    if (chosen.size > MAX_PHOTO_SIZE) { reset(); setError("Your image must be 5 MB or smaller."); return; }
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     setFile(chosen);
     setPreviewUrl(URL.createObjectURL(chosen));
@@ -65,7 +65,7 @@ function PhotoCard({ user }) {
 
   return (
     <Card>
-      <CardHeader><CardTitle>Profile photo</CardTitle><CardDescription>JPG, PNG, WEBP or GIF, up to 4 MB.</CardDescription></CardHeader>
+      <CardHeader><CardTitle>Profile photo</CardTitle><CardDescription>JPG, PNG, WEBP or GIF, up to 5 MB.</CardDescription></CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-center gap-4">
           {previewUrl
