@@ -13,11 +13,8 @@ export default defineConfig({
   resolve: {
     alias: { "@": frontendSource },
   },
-  // Vercel serves root public/ through its CDN; local Express also serves this output.
-  build: {
-    outDir: "../public",
-    emptyOutDir: true,
-  },
+  // Vercel serves the root public/ directory through its CDN.
+  // Local Express serves the same build output for production smoke tests.
   build: {
     outDir: "../public",
     emptyOutDir: true,
