@@ -13,6 +13,10 @@ export default defineConfig({
   resolve: {
     alias: { "@": frontendSource },
   },
+  build: {
+    outDir: "../public",
+    emptyOutDir: true,
+  },
   server: {
     host: "127.0.0.1",
     port: 5173,
