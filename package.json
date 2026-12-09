@@ -13,7 +13,7 @@
     "dev": "concurrently --kill-others-on-fail --names API,WEB --prefix-colors blue,green \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "node --watch backend/server.js",
     "dev:web": "npm --prefix frontend run dev",
-    "build": "npm --prefix frontend run build",
+    "build": "npm test && npm run lint && npm --prefix frontend run build",
     "start": "node backend/server.js",
     "render:build": "npm ci --include=dev && npm ci --prefix frontend --include=dev && npm run build",
     "set-admin": "node backend/scripts/set-admin.js",
