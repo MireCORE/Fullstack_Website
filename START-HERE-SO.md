@@ -78,7 +78,24 @@ npm start
 
 Express wuxuu adeegayaa React build-ka iyo API-ga hal origin. Render ama Node.js host kale, isticmaal build command `npm ci --include=dev && npm ci --prefix frontend --include=dev && npm run build`, start command `npm start`, kuna dar production MongoDB URI iyo JWT secret gudaha environment variables-ka host-ka. Liiska tallaabooyinka deployment-ka ka eeg `docs/DEPLOYMENT-CHECKLIST-SO.md`.
 
-## 7. Haddii dhibaato timaaddo
+## 7. Vercel full-stack deployment
+
+Deployment-ka Vercel wuxuu isticmaalaa hal project iyo hal domain oo frontend-ka iyo API-ga wada shaqeeya. Ka hor inta aadan deploy-gareyn, hubi in `MireCORE/Fullstack_Website` branch-ka `main` uu leeyahay Vercel files-ka kadib merge.
+
+Vercel Project Settings:
+- Root Directory: repository root (`./`)
+- Framework Preset: `Express`
+- Node.js Version: `24.x`
+- Install Command: `npm run vercel:install`
+- Build Command: `npm run build`
+- Output Directory: default/blank (ha ku qorin `public`)
+- Production Branch: `main`
+
+Vercel Environment Variables-ka ugu muhiimsan waa `NODE_ENV=production`, `MONGO_URI_PRO`, iyo `JWT_SECRET`. Ku dar `JWT_EXPIRES_IN=1d` iyo `ENABLE_API_DOCS=false`. Cloudinary variables-ka waa ikhtiyaari haddii aan profile-photo upload la adeegsanayn. Ha gelin secrets gudaha `VITE_*` variables, hana dejin `AUTH_COOKIE_SECURE=false` production-ka.
+
+Faahfaahinta Atlas, routing-ka React Router, iyo tijaabooyinka deploy kadib ka eeg `docs/VERCEL-DEPLOYMENT-SO.md`.
+
+## 8. Haddii dhibaato timaaddo
 
 - `MongoDB Atlas` connection error: hubi IP Access List, Database User credentials, iyo `MONGO_URI_DEV` ama `MONGO_URI_PRO` ee ku habboon `NODE_ENV`.
 - `JWT_SECRET` error: geli secret dheer oo ugu yaraan 32 characters ah.
@@ -86,7 +103,7 @@ Express wuxuu adeegayaa React build-ka iyo API-ga hal origin. Render ama Node.js
 - Vite proxy error: hubi in Backend-ka `http://localhost:5000` uu si guul leh u bilaabmay.
 - `npm run build` error: hubi in `npm run install:all` uu dhammaaday; haddii Tailwind ama React Query aan la helin, mar kale samee `npm run install:frontend`.
 
-## 8. Ammaanka iyo xadka exercise-ka
+## 9. Ammaanka iyo xadka exercise-ka
 
 - JWT-ga waxaa lagu diraa HttpOnly cookie; browser JavaScript ma akhrin karo mana kaydinayo token-ka.
 - POST/PUT/DELETE requests-ka authenticated waxay adeegsadaan CSRF token header.
@@ -97,7 +114,7 @@ Express wuxuu adeegayaa React build-ka iyo API-ga hal origin. Render ama Node.js
 
 Ha gelin `.env`, MongoDB passwords, JWT secrets, Cloudinary API secrets ama `node_modules` GitHub. Ha u oggolaan database-kaaga IP kasta (`0.0.0.0/0`) si joogto ah.
 
-## 9. Tijaabooyinka iyo security improvements
+## 10. Tijaabooyinka iyo security improvements
 
 Ka hor inta aadan exercise-ka ku deploy-gareyn staging:
 
