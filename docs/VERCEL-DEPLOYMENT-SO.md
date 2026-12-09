@@ -22,7 +22,7 @@ Ku xiro GitHub repository-ga `MireCORE/Fullstack_Website`. Marka isbeddelladan l
 | Output Directory | `public` |
 | Development Command | `npm run dev` (ikhtiyaari) |
 
-Root `app.js` wuxuu export-gareeyaa Express app-ka. Vercel wuxuu u adeegsadaa Express Function. Vite wuxuu Frontend-ka ku dhisaa root `public/`; Vercel CDN ayaa u adeegta static assets-ka. Express fallback-ku wuxuu soo celiyaa `public/index.html` marka React Router route sida `/dashboard` si toos ah loo furo. Faylka `public/index.html` waxaa si gaar ah loogu daray Function bundle-ka.
+Root `src/index.js` wuxuu export-gareeyaa Express app-ka. Vercel wuxuu u adeegsadaa Express Function. Vite wuxuu Frontend-ka ku dhisaa root `public/`; Vercel CDN ayaa u adeegta static assets-ka. Express fallback-ku wuxuu soo celiyaa `public/index.html` marka React Router route sida `/dashboard` si toos ah loo furo. Faylka `public/index.html` waxaa si gaar ah loogu daray Function bundle-ka.
 
 Vercel wuxuu iska indhatiraa `express.static()` marka la deploy-gareeyo; sidaas darteed static assets-ka waxaa laga adeegaa root `public/`, ma aha Express middleware. Express fallback-ku wuxuu u adeegaa index file-ka routes-ka React Router ee aan static file ahayn.
 
