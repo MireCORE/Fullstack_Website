@@ -1,58 +1,60 @@
-# Vercel Full-Stack Deployment (Somali)
+# Vercel Full-Stack Deployment (Af-Soomaali)
 
-Mashruucan waxaa loo habeeyey hal Vercel Project iyo hal domain:
-- React + Vite frontend
-- Express API as a Vercel Function
-- MongoDB Atlas database
+Mashruucan waxaa lagu deploy-gareynayaa hal Vercel Project iyo hal domain:
+- React + Vite frontend (static files on Vercel CDN)
+- Express API (one Vercel Function)
+- MongoDB Atlas (database)
 
-## Vercel Project Settings
+## 1. GitHub branch
 
-Ku xiro repository-ga `MireCORE/Fullstack_Website`, branch-ka `main` marka pull request-kan la merge-gareeyo.
+Isbeddellada Vercel waxaa marka hore lagu diyaariyaa branch gaar ah si loo tijaabiyo. Marka Pull Request-ka la hubiyo oo la merge-gareeyo, Vercel wuxuu isticmaali karaa `main` oo keliya. Uma baahnid deployment branch joogto ah.
 
-| Setting | Value |
+## 2. Vercel Project Settings
+
+Ku xiro GitHub repository-ga `MireCORE/Fullstack_Website`. Marka isbeddelladan la merge-gareeyo, dooro `main` sida Production Branch.
+
+| Setting | Qiimaha |
 |---|---|
 | Root Directory | `./` |
-| Framework Preset | `Express` haddii Vercel si toos ah u aqoonsado; haddii kale `Other` |
+| Framework / Application Preset | `Express` |
 | Install Command | `npm run vercel:install` |
 | Build Command | `npm run build` |
 | Output Directory | `public` |
-| Development Command | `npm run dev` |
+| Development Command | `npm run dev` (ikhtiyaari) |
 
-Vite wuxuu build-ka ku soo saaraa root-ka `public/`; Vercel wuxuu u adeegaa static files-ka, halka root `app.js` uu u gudbiyo requests-ka Express app-ka.
+Root `app.js` wuxuu export-gareeyaa Express app-ka. Vercel wuxuu u adeegsadaa Express Function. Vite wuxuu Frontend-ka ku dhisaa root `public/`; Vercel CDN ayaa u adeegta static assets-ka. Express fallback-ku wuxuu soo celiyaa `public/index.html` marka React Router route sida `/dashboard` si toos ah loo furo. Faylka `public/index.html` waxaa si gaar ah loogu daray Function bundle-ka.
 
-## Environment Variables
+Vercel wuxuu iska indhatiraa `express.static()` marka la deploy-gareeyo; sidaas darteed static assets-ka waxaa laga adeegaa root `public/`, ma aha Express middleware. Express fallback-ku wuxuu u adeegaa index file-ka routes-ka React Router ee aan static file ahayn.
 
-Ku dar Production environment-ka Vercel:
+## 3. Environment Variables (Production)
+
+Ku dar Vercel → Project → Settings → Environment Variables, dooro Production (iyo Preview haddii aad tijaabinayso Preview Deployments):
 
 - `NODE_ENV` = `production`
-- `MONGO_URI_PRO` = MongoDB Atlas production/demo database URI
-- `JWT_SECRET` = random secret cusub oo ugu yaraan 32 characters ah
+- `MONGO_URI_PRO` = MongoDB Atlas URI ee database-ka demo/production
+- `JWT_SECRET` = secret cusub oo random ah, ugu yaraan 32 characters
 - `JWT_EXPIRES_IN` = `1d`
 - `ENABLE_API_DOCS` = `false`
 - `MONGO_SERVER_SELECTION_TIMEOUT_MS` = `15000` (ikhtiyaari)
-- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` = kaliya haddii profile-picture upload la isticmaalayo
+- `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` = kaliya haddii profile picture upload la adeegsanayo
 
-Ha ku darin `AUTH_COOKIE_SECURE=false`. Production HTTPS ayuu Vercel adeegsadaa, cookie-ga Secure-na code-ku si toos ah ayuu u shidayaa.
+Ha gelin `AUTH_COOKIE_SECURE=false`; HTTPS production-ka Vercel wuxuu u baahan yahay Secure cookies. Ha ku darin `VITE_API_BASE_URL`; frontend iyo API waxay wadaagaan isla origin, API calls-kuna waa relative `/api/...`. Ha gelin secrets gudaha `VITE_*` variables.
 
-Ha ku darin `VITE_API_BASE_URL`: Frontend-ka iyo API-gu waa same-origin, sidaas darteed API URL-ku waa relative.
+## 4. MongoDB Atlas
 
-Ha gelin `.env`, JWT secret ama MongoDB URI gudaha GitHub ama Vite `VITE_*` variables.
+Hubi in Atlas database user-ka iyo Network Access ay oggol yihiin connections ka yimaada Vercel deployment-ka. Vercel egress IP-yadu waxay ku xirnaan karaan plan/region, sidaas darteed haddii MongoDB timeout ama IP-not-allowed error yimaado, eeg Vercel egress IP support ee plan-kaaga iyo Atlas Network Access. Ha u furin `0.0.0.0/0` si joogto ah.
 
-## MongoDB Atlas Network Access
+## 5. Tijaabada kadib Deploy
 
-Vercel serverless function egress IP-yadu waxay ku xirnaan karaan plan/region/configuration. Marka hore isku day deployment-ka. Haddii logs-ku muujiyaan MongoDB server-selection timeout ama IP not allowed, ka eeg Vercel egress IP support ee plan-kaaga iyo Atlas Network Access. Ha ku darin `0.0.0.0/0` adigoon fahmin in ay oggolaanayso IP kasta; tani waa kaliya tijaabo ku-meel-gaar ah oo leh database user gaar ah oo privileges-ku xaddidan yihiin, mana aha talo production ah.
+1. Fur `/health`; jawaabtu waa inay noqotaa HTTP 200 oo `database.status` yahay `connected`.
+2. Fur `/`, kadib si toos ah u fur `/dashboard` oo samee refresh.
+3. Tijaabi Register, Login, Profile iyo Logout.
+4. Tijaabi transaction create/update/delete.
+5. Tijaabi profile-picture upload haddii Cloudinary credentials la dejiyey.
+6. Ka eeg Vercel Runtime Logs haddii wax fashilmaan.
 
-## Kadib Deploy
+Swagger `/docs` production-ka waa dansan yahay ilaa `ENABLE_API_DOCS=true` si ula kac ah loo dejiyo.
 
-1. Fur `https://YOUR_DOMAIN/health`. Waa inuu ku jawaabaa HTTP 200 iyo `database.status: connected`.
-2. Fur website-ka root-ka iyo refresh ku samee route gudaha React Router ah.
-3. Tijaabi Register, Login, Profile, Logout.
-4. Tijaabi create/update/delete transaction.
-5. Tijaabi profile upload haddii Cloudinary la dejiyey.
-6. Hubi Vercel Runtime Logs haddii wax fashilmaan.
+## 6. Xusuusin ku saabsan exercise-kan
 
-Swagger docs production-ka waa off. `/docs` waa inuu noqdaa mid aan la heli karin ilaa si ula kac ah loo shido.
-
-## Xaddidaadaha exercise-kan
-
-Rate limiting-ka hadda waa in-memory; Vercel Functions ma wadaagaan memory joogto ah. Tani waxay ku filan tahay exercise/demo, laakiin ma aha rate limiting la isku hallayn karo oo multi-instance ah. Sidoo kale Vercel Functions ma aha server joogto u socda sida Render Web Service.
+Rate limiting-ku wuxuu adeegsadaa in-memory store. Vercel Functions waa serverless oo instance-yadu ma wadaagaan memory; tani waa ku filan tahay tijaabada/barashada, laakiin ma aha shared rate limiting. Function-ku sidoo kale ma aha server joogto u socda sida Render Web Service.
