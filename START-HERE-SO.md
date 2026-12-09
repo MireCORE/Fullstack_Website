@@ -90,7 +90,7 @@ Express wuxuu adeegayaa React build-ka iyo API-ga hal origin. Render ama Node.js
 
 - JWT-ga waxaa lagu diraa HttpOnly cookie; browser JavaScript ma akhrin karo mana kaydinayo token-ka.
 - POST/PUT/DELETE requests-ka authenticated waxay adeegsadaan CSRF token header.
-- Profile upload wuxuu hubiyaa nooca file-ka iyo signature-ka gudaha file-ka; xadka waa 5 MB.
+- Profile upload wuxuu hubiyaa nooca file-ka iyo signature-ka gudaha file-ka; xadka waa 4 MB.
 - Amount-ku waa inuu lahaadaa ugu badnaan laba decimal places, income-na positive, expense-na negative ayuu ku kaydsamaa.
 - Currency preference-ku wuxuu beddelaa formatting-ka oo keliya; ma jiro real currency conversion.
 - Mashruucani waa exercise waxbarasho, ma aha adeeg lagu kaydiyo xog maaliyadeed oo dhab ah.
