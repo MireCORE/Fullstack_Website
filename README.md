@@ -117,7 +117,7 @@ The full guide (Somali) is in `docs/FRONTEND-ARCHITECTURE-SO.md`. The step-by-st
 - “Keep me signed in” OFF uses a browser-session cookie; ON adds a cookie expiry matching the JWT expiry.
 - Per-user `tokenVersion` lets **Sign out of all devices** (`POST /api/auth/logout-all`) revoke all existing sessions. Expired/revoked sessions end automatically; cross-tab sync stores only a non-sensitive timestamp; idle sign-out remains enabled (`VITE_IDLE_TIMEOUT_MINUTES`).
 - Authorization: `ProtectedRoute` and `RequireRole` in the client, `protect` and `authorize('admin')` on the API (the API is always the real authority).
-- Uploads: 5 MB cap, MIME allowlist and server-side file-signature verification before Cloudinary upload.
+- Uploads: 4 MB cap, MIME allowlist and server-side file-signature verification before Cloudinary upload.
 - Errors: production 5xx responses return a generic message; detailed errors remain in server logs.
 - Headers: strict Content-Security-Policy (scripts from this origin only; relaxed only on `/docs`), `Cache-Control: no-store` on `/api`, Permissions-Policy, clickjacking protection. Fonts are self-hosted.
 - Rate limits: 100 requests / 15 min / IP on the API, 10 failed sign-ins / 15 min / IP, 10 registrations / 15 min / IP.
