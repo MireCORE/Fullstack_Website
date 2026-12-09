@@ -18,7 +18,8 @@
     "render:build": "npm ci --include=dev && npm ci --prefix frontend --include=dev && npm run build",
     "set-admin": "node backend/scripts/set-admin.js",
     "lint": "npm --prefix frontend run lint",
-    "test": "node --test"
+    "test": "node --test",
+    "vercel:install": "npm ci --include=dev && npm ci --prefix frontend --include=dev"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
