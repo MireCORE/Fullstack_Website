@@ -3,8 +3,7 @@
   "outputDirectory": "public",
   "functions": {
     "app.js": {
-      "includeFiles": "public/**",
-      "maxDuration": 30
+      "includeFiles": "public/index.html"
     }
   }
 }
