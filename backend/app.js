@@ -21,11 +21,11 @@ import errorHandler from "./middleware/error.middleware.js";
 
 const app = express();
 const currentDirectory = dirname(fileURLToPath(import.meta.url));
-const frontendDistDirectory = resolve(currentDirectory, "../frontend/dist");
+const frontendDistDirectory = resolve(currentDirectory, "../public");
 const frontendIndexFile = join(frontendDistDirectory, "index.html");
 
 if (process.env.NODE_ENV === "production") {
-  // The app is expected to run behind one trusted hosting proxy (for example Render).
+  // The app runs behind Vercel/Render hosting proxies in production.
   app.set("trust proxy", 1);
 }
 
@@ -83,16 +83,27 @@ app.use("/api", (_req, res, next) => {
   next();
 });
 
-app.get("/health", (_req, res) => {
-  const databaseConnected = mongoose.connection.readyState === 1;
-  res.status(databaseConnected ? 200 : 503).json({
-    status: databaseConnected ? "success" : "error",
-    message: databaseConnected
-      ? "Personal Finance Tracker server is healthy."
-      : "The API server is running, but MongoDB is not connected.",
-    database: { status: databaseConnected ? "connected" : "disconnected" },
-    timestamp: new Date().toISOString(),
-  });
+app.get("/health", async (_req, res) => {
+  try {
+    // Vercel Functions start on demand, so connect lazily for health requests.
+    await connectDB();
+    const databaseConnected = mongoose.connection.readyState === 1;
+    return res.status(databaseConnected ? 200 : 503).json({
+      status: databaseConnected ? "success" : "error",
+      message: databaseConnected
+        ? "Personal Finance Tracker server is healthy."
+        : "The API server is running, but MongoDB is not connected.",
+      database: { status: databaseConnected ? "connected" : "disconnected" },
+      timestamp: new Date().toISOString(),
+    });
+  } catch {
+    return res.status(503).json({
+      status: "error",
+      message: "The API server is running, but MongoDB is not connected.",
+      database: { status: "disconnected" },
+      timestamp: new Date().toISOString(),
+    });
+  }
 });
 
 // API docs are public information about your attack surface: in production they
